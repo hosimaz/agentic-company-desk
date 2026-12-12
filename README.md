@@ -96,7 +96,7 @@ Hermes tracks each plugin it installed, per profile. A plugin folder that was co
 | hermes-n8n | 2.1.1 | Tested | Not yet tested |
 | hermes-passbolt | 2.1.2 | Tested | Not yet tested |
 | hermes-github | 1.0.1 | Tested | Not yet tested |
-| hermes-rocketchat | 3.0.1 | Tested | Not yet tested |
+| hermes-rocketchat | 3.0.2 | Tested, in production | Not yet tested |
 
 Known gaps:
 
