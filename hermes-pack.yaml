@@ -1,0 +1,24 @@
+# Agentic Company Desk: the whole set, pinned to exact commits.
+#   hermes -p <profile> plugins pack show    hermes-pack.yaml    # review, installs nothing
+#   hermes -p <profile> plugins pack install hermes-pack.yaml
+# Delete the plugins a profile does not need before installing. Run it in a terminal: Hermes asks you to
+# confirm. Refs are repinned at each release. Rocket.Chat is a chat platform, not a tool: keep it only
+# for agents that should live in the team chat; it asks for its server URL, token and user id.
+name: agentic-company-desk
+description: A company's tool desk for Hermes agents, one account per agent - wiki, tasks, data, automation, passwords, code and team chat.
+version: 0.2.1
+plugins:
+  - repo: https://github.com/hosimaz/hermes-outline
+    ref: be5fe0bc549449ed330391f5e7643d5d95dfcbb9  # v2.2.1
+  - repo: https://github.com/hosimaz/hermes-vikunja
+    ref: d9ced3f4806ffa3d285957781acf93fd3e073233  # v1.1.1
+  - repo: https://github.com/hosimaz/hermes-metabase
+    ref: 465555292d0dea8742cabbad2696a89235141c21  # v1.1.1
+  - repo: https://github.com/hosimaz/hermes-n8n
+    ref: 8d8c993aef4a228304fce5977637ca2be22d4b04  # v2.1.1
+  - repo: https://github.com/hosimaz/hermes-passbolt
+    ref: 48a87443661ff059becd089dbb6e1fd5c71cb42f  # v2.1.2
+  - repo: https://github.com/hosimaz/hermes-github
+    ref: 3d4acaf75b8976dc93e9df733fb1d5adb2f7dca6  # v1.0.1
+  - repo: https://github.com/hosimaz/hermes-rocketchat
+    ref: 75f28e1cbd2ec9d57f1cc62c09e8ab3c4c68d065  # v3.0.1
