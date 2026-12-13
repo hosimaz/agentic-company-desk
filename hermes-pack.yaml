@@ -6,7 +6,7 @@
 # for agents that should live in the team chat; it asks for its server URL, token and user id.
 name: agentic-company-desk
 description: A company's tool desk for Hermes agents, one account per agent - wiki, tasks, data, databases, automation, passwords, code and team chat.
-version: 0.3.0
+version: 0.3.1
 plugins:
   - repo: https://github.com/hosimaz/hermes-outline
     ref: 16edf00c9d9bf9035a547b1406378f44b33f24b5  # v2.2.2
@@ -15,7 +15,7 @@ plugins:
   - repo: https://github.com/hosimaz/hermes-metabase
     ref: 465555292d0dea8742cabbad2696a89235141c21  # v1.1.1
   - repo: https://github.com/hosimaz/hermes-sql
-    ref: d0edac35fb058cb277d48ec61031d64d14dede05  # v2.0.0 (needs Hermes 1.0.2; installs psycopg and PyMySQL)
+    ref: d5921cdf8aac8bdb1d22f8ee73c34bf15ab26c5b  # v2.1.0 (needs Hermes 1.0.2; installs psycopg and PyMySQL)
   - repo: https://github.com/hosimaz/hermes-n8n
     ref: 8d8c993aef4a228304fce5977637ca2be22d4b04  # v2.1.1
   - repo: https://github.com/hosimaz/hermes-passbolt

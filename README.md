@@ -96,7 +96,7 @@ Hermes tracks each plugin it installed, per profile. A plugin folder that was co
 | hermes-outline | 2.2.2 | Tested | Not yet tested |
 | hermes-vikunja | 1.1.1 | Tested | Not yet tested |
 | hermes-metabase | 1.1.1 | Tested | Not yet tested |
-| hermes-sql | 2.0.0 | Not supported | Tested on 1.0.2 |
+| hermes-sql | 2.1.0 | Not supported | Tested on 1.0.2 |
 | hermes-n8n | 2.1.1 | Tested | Not yet tested |
 | hermes-passbolt | 2.1.2 | Tested | Not yet tested |
 | hermes-github | 1.0.1 | Tested | Not yet tested |
