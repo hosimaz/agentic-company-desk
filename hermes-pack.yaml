@@ -6,10 +6,10 @@
 # for agents that should live in the team chat; it asks for its server URL, token and user id.
 name: agentic-company-desk
 description: A company's tool desk for Hermes agents, one account per agent - wiki, tasks, data, databases, automation, passwords, code and team chat.
-version: 0.3.1
+version: 0.3.2
 plugins:
   - repo: https://github.com/hosimaz/hermes-outline
-    ref: 16edf00c9d9bf9035a547b1406378f44b33f24b5  # v2.2.2
+    ref: 7d873fb7141b5019199d70ca1aa1949a9f842901  # v2.3.0
   - repo: https://github.com/hosimaz/hermes-vikunja
     ref: d9ced3f4806ffa3d285957781acf93fd3e073233  # v1.1.1
   - repo: https://github.com/hosimaz/hermes-metabase

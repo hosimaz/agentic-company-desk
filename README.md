@@ -8,7 +8,7 @@ Each plugin is independent. Install one, some or all. This repository holds no c
 
 | Tool | Plugin | What the agent can do | Tools |
 |---|---|---|---|
-| Outline (wiki) | [hermes-outline](https://github.com/hosimaz/hermes-outline) | Search, read, write and comment on documents; edits are refused if the page changed since it was read | 11 |
+| Outline (wiki) | [hermes-outline](https://github.com/hosimaz/hermes-outline) | Search, read, write and comment on documents, and resolve settled comment threads; edits are refused if the page changed since it was read | 12 |
 | Vikunja (tasks) | [hermes-vikunja](https://github.com/hosimaz/hermes-vikunja) | Read the board, create, edit, move and comment on tasks; nothing can be deleted | 9 |
 | Metabase (data) | [hermes-metabase](https://github.com/hosimaz/hermes-metabase) | Read only: saved questions, dashboards, schemas, and SQL that passes a read-only check | 10 |
 | SQL databases | [hermes-sql](https://github.com/hosimaz/hermes-sql) | Read schemas and run SQL on PostgreSQL, MySQL / MariaDB and ClickHouse; full access by default, with a per-connection read-only or rows-only setting | 3 |
@@ -93,7 +93,7 @@ Hermes tracks each plugin it installed, per profile. A plugin folder that was co
 
 | Plugin | Version | Hermes 0.22.5 | Hermes 1.0 |
 |---|---|---|---|
-| hermes-outline | 2.2.2 | Tested | Not yet tested |
+| hermes-outline | 2.3.0 | Tested | Not yet tested |
 | hermes-vikunja | 1.1.1 | Tested | Not yet tested |
 | hermes-metabase | 1.1.1 | Tested | Not yet tested |
 | hermes-sql | 2.1.0 | Not supported | Tested on 1.0.2 |
