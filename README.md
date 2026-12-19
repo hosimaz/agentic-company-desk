@@ -2,7 +2,7 @@
 
 A set of [Hermes Agent](https://github.com/NousResearch/hermes-agent) plugins that give every agent in a company its own seat at the company's tools: the wiki, the task board, the data, the databases, the automations, the password manager, the code host and the team chat.
 
-Each plugin is independent. Install one, some or all. This repository holds no code: it is the map, the shared rules the plugins follow, and a pack file that installs the set at pinned versions.
+Each plugin is independent. Install one, some or all. This repository holds no code: it is the map and the shared rules the plugins follow. Every install follows the latest version of each plugin: nothing is pinned to a commit.
 
 ## The plugins
 
@@ -13,7 +13,7 @@ Each plugin is independent. Install one, some or all. This repository holds no c
 | Metabase (data) | [hermes-metabase](https://github.com/hosimaz/hermes-metabase) | Read only: saved questions, dashboards, schemas, and SQL that passes a read-only check | 10 |
 | SQL databases | [hermes-sql](https://github.com/hosimaz/hermes-sql) | Read schemas and run SQL on PostgreSQL, MySQL / MariaDB and ClickHouse; full access by default, with a per-connection read-only or rows-only setting | 3 |
 | n8n (automation) | [hermes-n8n](https://github.com/hosimaz/hermes-n8n) | Read and edit workflows, inspect executions; running and activating have their own switch | 14 |
-| Passbolt (passwords) | [hermes-passbolt](https://github.com/hosimaz/hermes-passbolt) | List, read, create and share records; secret values stay out of the conversation | 5 |
+| Passbolt (passwords) | [hermes-passbolt](https://github.com/hosimaz/hermes-passbolt) | List, read, create, update, delete and share records; secret values stay out of the conversation | 7 |
 | GitHub (code) | [hermes-github](https://github.com/hosimaz/hermes-github) | Issues, pull requests, reviews, CI checks; `gh` and `git` in the agent's terminal act as the agent | 9 |
 | Rocket.Chat (chat) | [hermes-rocketchat](https://github.com/hosimaz/hermes-rocketchat) | The agent lives in the team chat: threads, files, channels, handing work to other agents | 14 |
 
@@ -45,11 +45,13 @@ Needs Hermes Agent 0.22.5 or later (hermes-sql needs 1.0.2 or later). Run as the
    hermes -p <profile> plugins install hosimaz/hermes-outline --enable
    ```
 
-   Or the whole set together, pinned to exact commits. Review [hermes-pack.yaml](hermes-pack.yaml), delete what this agent does not need, then run this in a terminal (Hermes asks you to confirm):
+   Or several at once. Delete from the list what this agent does not need; keep `hermes-rocketchat` only for agents that should live in the team chat:
 
    ```bash
-   hermes -p <profile> plugins pack install hermes-pack.yaml
+   for p in outline vikunja metabase sql n8n passbolt github rocketchat; do hermes -p <profile> plugins install hosimaz/hermes-$p --enable; done
    ```
+
+   Install without `--ref`, so each plugin follows its repository and `plugins update` keeps it on the latest version.
 
 3. **Connect each account.** Each tool plugin has a guided setup that asks for the URL and the credential, saves them in the profile, and tests the connection:
 
@@ -75,7 +77,7 @@ Needs Hermes Agent 0.22.5 or later (hermes-sql needs 1.0.2 or later). Run as the
 
 ## Keeping it up to date
 
-A plugin installed without `--ref` follows its repository:
+Every plugin follows its repository. Check for and install the latest versions:
 
 ```bash
 hermes -p <profile> plugins check-updates
@@ -85,27 +87,33 @@ hermes -p <profile> plugins check-updates
 hermes -p <profile> plugins update
 ```
 
-A plugin installed from the pack, or with `--ref`, is pinned: `update` leaves it alone. Move it by installing the newer pack with `--force`, or one plugin with `hermes plugins install <repo> --ref <new SHA> --force`. Pin on production machines.
+A plugin installed earlier from the old pack file or with `--ref` is pinned, and `update` leaves it alone. Reinstall it once without `--ref` so it follows its repository from then on:
+
+```bash
+hermes -p <profile> plugins install hosimaz/hermes-passbolt --force --enable
+```
 
 Hermes tracks each plugin it installed, per profile. A plugin folder that was copied or symlinked into `plugins/` by hand loads but is not tracked, and Hermes will not install over it: delete the copy or link, then install.
 
 ## Status
 
-| Plugin | Version | Hermes 0.22.5 | Hermes 1.0 |
-|---|---|---|---|
-| hermes-outline | 2.3.0 | Tested | Not yet tested |
-| hermes-vikunja | 1.1.1 | Tested | Not yet tested |
-| hermes-metabase | 1.1.1 | Tested | Not yet tested |
-| hermes-sql | 2.1.0 | Not supported | Tested on 1.0.2 |
-| hermes-n8n | 2.1.1 | Tested | Not yet tested |
-| hermes-passbolt | 2.1.2 | Tested | Not yet tested |
-| hermes-github | 1.0.1 | Tested | Not yet tested |
-| hermes-rocketchat | 3.0.2 | Tested, in production | Not yet tested |
+The latest version of each plugin is the one supported; each repository's CHANGELOG says what changed.
+
+| Plugin | Hermes 0.22.5 | Hermes 1.0 |
+|---|---|---|
+| hermes-outline | Tested | Not yet tested |
+| hermes-vikunja | Tested | Not yet tested |
+| hermes-metabase | Tested | Not yet tested |
+| hermes-sql | Not supported | Tested on 1.0.2 |
+| hermes-n8n | Tested | Not yet tested |
+| hermes-passbolt | Tested | Not yet tested |
+| hermes-github | Tested | Not yet tested |
+| hermes-rocketchat | Tested, in production | Not yet tested |
 
 Known gaps:
 
 - **Hermes 1.0:** only hermes-sql has been tested on it. Hiding plugin secrets from the agent's shell relies on a Hermes internal that moved in 1.0 and probably needs an update.
-- **Rocket.Chat:** it still uses six Hermes internals that have no public replacement, so a Hermes release can break it. Its name in `plugin.yaml` (`rocketchat-platform`) is also the name of an unrelated plugin in Hermes' catalog: install it by repository (`hosimaz/hermes-rocketchat`) or from the pack, never by that bare name.
+- **Rocket.Chat:** it still uses six Hermes internals that have no public replacement, so a Hermes release can break it. Its name in `plugin.yaml` (`rocketchat-platform`) is also the name of an unrelated plugin in Hermes' catalog: install it by repository (`hosimaz/hermes-rocketchat`), never by that bare name.
 - **Upgrading from versions before 11 December 2026:** credentials that sit only in the gateway's environment stop working. Put each agent's credentials in its own profile's `.env` first; `hermes <plugin> status` shows what a profile has.
 
 ## Working on the plugins
@@ -115,7 +123,6 @@ Each plugin is its own repository. To work on them, clone the ones you need insi
 ```text
 agentic-company-desk/
   README.md
-  hermes-pack.yaml
   hermes-outline/      its own git repository
   hermes-vikunja/      its own git repository
   ...
