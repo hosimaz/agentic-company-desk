@@ -1,6 +1,6 @@
 # Agentic Company Desk
 
-A set of [Hermes Agent](https://github.com/NousResearch/hermes-agent) plugins that give every agent in a company its own seat at the company's tools: the wiki, the task board, the data, the databases, the automations, the password manager, the code host and the team chat.
+A set of [Hermes Agent](https://github.com/NousResearch/hermes-agent) plugins that give every agent in a company its own seat at the company's tools: the wiki, the task board, the data, the databases, the automations, the password manager, the code host, image generation and the team chat.
 
 Each plugin is independent. Install one, some or all. This repository holds no code: it is the map and the shared rules the plugins follow. Every install follows the latest version of each plugin: nothing is pinned to a commit.
 
@@ -15,18 +15,19 @@ Each plugin is independent. Install one, some or all. This repository holds no c
 | n8n (automation) | [hermes-n8n](https://github.com/hosimaz/hermes-n8n) | Read and edit workflows, inspect executions; running and activating have their own switch | 14 |
 | Passbolt (passwords) | [hermes-passbolt](https://github.com/hosimaz/hermes-passbolt) | List, read, create, update, delete and share records; secret values stay out of the conversation | 7 |
 | GitHub (code) | [hermes-github](https://github.com/hosimaz/hermes-github) | Issues, pull requests, reviews, CI checks; `gh` and `git` in the agent's terminal act as the agent | 9 |
+| Images (any OpenAI-style endpoint) | [hermes-image-create](https://github.com/hosimaz/hermes-image-create) | Create images at an exact pixel size, one or several at once, with transparent backgrounds when asked; no file is ever replaced | 3 |
 | Rocket.Chat (chat) | [hermes-rocketchat](https://github.com/hosimaz/hermes-rocketchat) | The agent lives in the team chat: threads, files, channels, handing work to other agents | 14 |
 
-The first seven add tools to an agent. Rocket.Chat is different in kind: it is a gateway platform, the place people talk to the agent.
+The first eight add tools to an agent. Rocket.Chat is different in kind: it is a gateway platform, the place people talk to the agent.
 
 ## The rules every plugin follows
 
-1. **One account per agent.** A Hermes profile is an agent. Each profile has its own account in each tool, its own settings and its own credentials. What an agent does is logged under its own name in the tool.
+1. **One account per agent.** A Hermes profile is an agent. Each profile has its own account in each tool, its own settings and its own credentials. What an agent does is logged under its own name in the tool. For hermes-image-create the "account" is an images endpoint, a model and an API key per profile.
 2. **No borrowing.** A profile with no credential of its own is "not configured". It never falls back to another profile's account, to the gateway's environment, or to a machine-wide login. This holds for every profile in every mode, including the profile a multi-profile gateway is started as: a credential that is only in the gateway's environment (a systemd `Environment=` or `EnvironmentFile=` line, `op run`, a shell export) is ignored.
 3. **Hermes' standard places.** Settings in the profile's `config.yaml` (`plugins.entries.<plugin>.settings`), secrets in the profile's `.env` or a secret source, data and audit logs in the profile's `plugin-data/<plugin>/`.
 4. **Secrets stay out of the conversation.** Tokens and passwords never appear in tool results, errors or command lines.
 5. **Content is data.** Documents, tasks, query results and messages are marked as data, not instructions.
-6. **Limits you set.** Each plugin has allowlists (collections, projects, databases, repositories), a read-only switch, and an audit log of writes. hermes-sql is the exception in its default: it lets the agent do whatever its database user may, and its read-only switch is opt-in per connection.
+6. **Limits you set.** Each plugin has allowlists (collections, projects, databases, repositories), a read-only switch, and an audit log of writes. hermes-sql is the exception in its default: it lets the agent do whatever its database user may, and its read-only switch is opt-in per connection. hermes-image-create has no allowlist and no read-only switch: it only creates image files, and logs every request.
 7. **Same in the terminal.** `hermes <plugin> …` in an agent's terminal, and in the coding agents it starts, acts as that agent.
 
 ## What this does and does not protect against
@@ -35,9 +36,9 @@ The plugins make each agent act as itself and stop one agent using another's acc
 
 ## Quick start
 
-Needs Hermes Agent 0.22.5 or later (hermes-sql needs 1.0.2 or later). Run as the user Hermes runs as, once for each profile (`-p <profile>`; leave it out for the default profile).
+Needs Hermes Agent 0.22.5 or later (hermes-sql needs 1.0.2 or later; hermes-image-create has only been run on 1.0.7). Run as the user Hermes runs as, once for each profile (`-p <profile>`; leave it out for the default profile).
 
-1. **Create the agent's account** in each tool, with only the access it needs. Each plugin's README says what kind of key or token to create.
+1. **Create the agent's account** in each tool, with only the access it needs. Each plugin's README says what kind of key or token to create. For hermes-image-create that is an API key for an OpenAI-style images endpoint.
 
 2. **Install.** One plugin:
 
@@ -48,7 +49,7 @@ Needs Hermes Agent 0.22.5 or later (hermes-sql needs 1.0.2 or later). Run as the
    Or several at once. Delete from the list what this agent does not need; keep `hermes-rocketchat` only for agents that should live in the team chat:
 
    ```bash
-   for p in outline vikunja metabase sql n8n passbolt github rocketchat; do hermes -p <profile> plugins install hosimaz/hermes-$p --enable; done
+   for p in outline vikunja metabase sql n8n passbolt github image-create rocketchat; do hermes -p <profile> plugins install hosimaz/hermes-$p --enable; done
    ```
 
    Install without `--ref`, so each plugin follows its repository and `plugins update` keeps it on the latest version.
@@ -59,7 +60,7 @@ Needs Hermes Agent 0.22.5 or later (hermes-sql needs 1.0.2 or later). Run as the
    hermes -p <profile> outline setup
    ```
 
-   The same for `vikunja`, `metabase`, `n8n`, `passbolt`, `github` and `rocketchat`. Databases are added one connection at a time with `hermes -p <profile> sql add`.
+   The same for `vikunja`, `metabase`, `n8n`, `passbolt`, `github`, `image-create` and `rocketchat`. Databases are added one connection at a time with `hermes -p <profile> sql add`.
 
    hermes-sql is the one plugin that brings Python packages (`psycopg`, `PyMySQL`). Hermes asks before installing them; where nobody can answer, add `--yes-deps` to the install command.
 
@@ -108,11 +109,12 @@ The latest version of each plugin is the one supported; each repository's CHANGE
 | hermes-n8n | Tested | Not yet tested |
 | hermes-passbolt | Tested | Not yet tested |
 | hermes-github | Tested | Not yet tested |
+| hermes-image-create | Not yet tested | Tested on 1.0.7, in production |
 | hermes-rocketchat | Tested, in production | Not yet tested |
 
 Known gaps:
 
-- **Hermes 1.0:** only hermes-sql has been tested on it. Hiding plugin secrets from the agent's shell relies on a Hermes internal that moved in 1.0 and probably needs an update.
+- **Hermes 1.0:** only hermes-sql and hermes-image-create have been tested on it. Hiding plugin secrets from the agent's shell relies on a Hermes internal that moved in 1.0 and probably needs an update. hermes-image-create does not hide its key from the agent's shell at all; its README says so.
 - **Rocket.Chat:** it still uses six Hermes internals that have no public replacement, so a Hermes release can break it. Its name in `plugin.yaml` (`rocketchat-platform`) is also the name of an unrelated plugin in Hermes' catalog: install it by repository (`hosimaz/hermes-rocketchat`), never by that bare name.
 - **Upgrading from versions before 11 December 2026:** credentials that sit only in the gateway's environment stop working. Put each agent's credentials in its own profile's `.env` first; `hermes <plugin> status` shows what a profile has.
 
