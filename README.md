@@ -115,7 +115,7 @@ The latest version of each plugin is the one supported; each repository's CHANGE
 Known gaps:
 
 - **Hermes 1.0:** only hermes-sql and hermes-image-create have been tested on it. Hiding plugin secrets from the agent's shell relies on a Hermes internal that moved in 1.0 and probably needs an update. hermes-image-create does not hide its key from the agent's shell at all; its README says so.
-- **Rocket.Chat:** it still uses six Hermes internals that have no public replacement, so a Hermes release can break it. Its name in `plugin.yaml` (`rocketchat-platform`) is also the name of an unrelated plugin in Hermes' catalog: install it by repository (`hosimaz/hermes-rocketchat`), never by that bare name.
+- **Rocket.Chat:** it still uses Hermes internals that have no public replacement, so a Hermes release can break it. Since 3.2.0 its name in `plugin.yaml` is `rocketchat-desk` (it was `rocketchat-platform`, also the name of an unrelated plugin in Hermes' catalog). When updating an older install, change that name under `plugins.enabled` in each profile's `config.yaml`. Install it by repository (`hosimaz/hermes-rocketchat`).
 - **Upgrading from versions before 11 December 2026:** credentials that sit only in the gateway's environment stop working. Put each agent's credentials in its own profile's `.env` first; `hermes <plugin> status` shows what a profile has.
 
 ## Working on the plugins
