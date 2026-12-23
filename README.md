@@ -10,7 +10,7 @@ Each plugin is independent. Install one, some or all. This repository holds no c
 |---|---|---|---|
 | Outline (wiki) | [hermes-outline](https://github.com/hosimaz/hermes-outline) | Search, read, write and comment on documents, and resolve settled comment threads; edits are refused if the page changed since it was read | 12 |
 | Vikunja (tasks) | [hermes-vikunja](https://github.com/hosimaz/hermes-vikunja) | Read the board, create, edit, move and comment on tasks; nothing can be deleted | 9 |
-| Metabase (data) | [hermes-metabase](https://github.com/hosimaz/hermes-metabase) | Read only: saved questions, dashboards, schemas, and SQL that passes a read-only check | 10 |
+| Metabase (data) | [hermes-metabase](https://github.com/hosimaz/hermes-metabase) | Answer from saved questions, dashboards and SQL that passes a read-only check. Build and change questions, dashboards and collections; sending reports, administering Metabase and deleting for good have their own settings, and there is a read-only one | 33 |
 | SQL databases | [hermes-sql](https://github.com/hosimaz/hermes-sql) | Read schemas and run SQL on PostgreSQL, MySQL / MariaDB and ClickHouse; full access by default, with a per-connection read-only or rows-only setting | 3 |
 | n8n (automation) | [hermes-n8n](https://github.com/hosimaz/hermes-n8n) | Read and edit workflows, inspect executions; running and activating have their own switch | 14 |
 | Passbolt (passwords) | [hermes-passbolt](https://github.com/hosimaz/hermes-passbolt) | List, read, create, update, delete and share records; secret values stay out of the conversation | 7 |
