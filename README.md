@@ -96,6 +96,10 @@ hermes -p <profile> plugins install hosimaz/hermes-passbolt --force --enable
 
 Hermes tracks each plugin it installed, per profile. A plugin folder that was copied or symlinked into `plugins/` by hand loads but is not tracked, and Hermes will not install over it: delete the copy or link, then install.
 
+## Older skills
+
+Skills written before these plugins often call a tool with a key from the environment, such as `curl` with `$OUTLINE_API_TOKEN`. Those keys are hidden from the agent's commands, so such steps fail. Each plugin that has a hidden key tells the agent so as it opens the skill, and names the tools to use instead. Coding sub-agents run outside Hermes and do not get that note: replace their old skills with the ones in each plugin's `subagent-skills/` folder. Once the plugins are in place, delete the old skills.
+
 ## Status
 
 The latest version of each plugin is the one supported; each repository's CHANGELOG says what changed.
